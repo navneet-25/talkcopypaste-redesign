@@ -1,11 +1,11 @@
 # TalkCopyPaste — marketing site
 
-Static rebuild of [talkcopypaste.com](https://www.talkcopypaste.com) with a new visual direction: cream paper, ink, and the product green.
+Static rebuild of [talkcopypaste.com](https://www.talkcopypaste.com) in the brand's own palette: studio paper, navy ink and signal orange, with Fraunces for display type and Geist for UI.
 
 - Live: https://talkcopypaste-redesign.vercel.app
 - Repo: https://github.com/navneet-25/talkcopypaste-redesign
 
-Design references the *feel* of modern voice-AI sites (large editorial serif, scroll-driven transcript cleanup, waveform pill, ink ribbon) but the layout, copy and components are original for TalkCopyPaste.
+Design references the *feel* of modern voice-AI sites (large editorial serif, scroll-driven transcript cleanup, waveform pill) but the layout, copy and components are original for TalkCopyPaste. The hero signal strip runs raw voice left to right through the listening notch and out as clean text.
 
 ## Stack
 
@@ -23,7 +23,7 @@ assets/img/             wordmark + favicon (SVG)
 
 ## Motion
 
-- Hero: line-mask title reveal, rotating circular text ring, ink ribbon with the raw transcript on a textPath, animated waveform pill.
+- Hero: line-mask title reveal, rotating circular text ring, full-width signal strip (raw voice → listening notch → clean text), animated waveform pill and signal line.
 - Cleanup section: scroll-progress driven. Fillers get struck out one by one, then the cleaned sentence fades in word by word, then the "copied" state lands.
 - Everything else: IntersectionObserver reveals, count-up numbers, scroll-linked marquee drift, pointer tilt on cards, animated speed bars.
 

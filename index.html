@@ -5,25 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TalkCopyPaste — Speak it. Paste it. Done.</title>
 <meta name="description" content="Voice dictation that lands clean text in your clipboard. Say it once, paste it into Gmail, Slack, Cursor or your terminal. Free forever, no subscription." />
-<meta name="theme-color" content="#f7f3e8" />
+<meta name="theme-color" content="#f8fafc" />
 <meta property="og:title" content="TalkCopyPaste — Speak it. Paste it. Done." />
 <meta property="og:description" content="Clean dictation, straight to your clipboard. Works in every app. Free forever." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/styles.css" />
+<noscript><style>.signal__cleantext span{opacity:1 !important}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><i></i></div>
 
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a class="brand" href="#top" aria-label="TalkCopyPaste home">
-      <img src="assets/img/tcp-logo.svg" alt="TalkCopyPaste" class="brand__img" />
+      <span class="brand__word">TALK.COPY.PASTE.</span>
     </a>
     <nav class="nav__links" aria-label="Primary">
       <a href="#how">How it works</a>
@@ -91,26 +91,31 @@
       </p>
     </div>
 
-    <!-- voice ribbon -->
-    <div class="ribbon" aria-hidden="true">
-      <svg class="ribbon__svg" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMid slice">
-        <path class="ribbon__band" d="M-200,300 C 300,300 720,258 1100,168 C 1340,110 1500,74 1800,34" />
-        <path id="ribbonText" class="ribbon__path" d="M-200,300 C 300,300 720,258 1100,168 C 1340,110 1500,74 1800,34" />
-        <text class="ribbon__text">
-          <textPath href="#ribbonText" startOffset="8">okay so um basically the launch is kind of moving to Monday because we're still waiting on legal to sign off on the terms page, and um yeah I'll have a proper timeline by Thursday — sorry, Friday. also can you check if the notes from yesterday went out, someone mentioned it but honestly the whole thing's been a bit chaotic so</textPath>
-        </text>
-      </svg>
-      <div class="hero__pill" id="heroPill">
-        <div class="pill__bars" id="pillBars"></div>
-        <span class="pill__slash"></span>
-        <span class="pill__label">listening</span>
-      </div>
-    </div>
+    <!-- signal strip: raw voice runs left → right, through the listening notch, out as clean text -->
+    <div class="signal" id="signal" aria-hidden="true">
+      <div class="signal__band">
+        <div class="signal__raw">
+          <span class="signal__tag"><i></i>raw voice</span>
+          <p class="signal__rawtext">okay so <span class="fill">um</span> basically the launch is <span class="fill">kind of</span> moving to Monday, we're <span class="fill">like</span> still waiting on legal to sign off the terms page and <span class="fill">um</span> I'll have a timeline by Thursday <span class="fill">sorry,</span> Friday</p>
+        </div>
 
-    <a class="hero__scroll" href="#scrub" aria-label="Scroll to see the cleanup">
-      <span>scroll</span>
-      <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M12 4v14m0 0 6-6m-6 6-6-6" /></svg>
-    </a>
+        <div class="signal__notch">
+          <div class="hero__pill" id="heroPill">
+            <div class="pill__bars" id="pillBars"></div>
+            <span class="pill__slash"></span>
+            <span class="pill__label">listening</span>
+          </div>
+        </div>
+
+        <div class="signal__clean">
+          <span class="signal__tag signal__tag--out"><i></i>clean text</span>
+          <p class="signal__cleantext">
+            <span>The</span> <span>launch</span> <span>is</span> <span>moving</span> <span>to</span> <span>Monday.</span> <span>We're</span> <span>still</span> <span>waiting</span> <span>on</span> <span>legal</span> <span>to</span> <span>sign</span> <span>off</span> <span>the</span> <span>terms</span> <span>page.</span> <span>I'll</span> <span>have</span> <span>a</span> <span>timeline</span> <span>by</span> <span>Friday.</span>
+          </p>
+        </div>
+      </div>
+      <div class="signal__flow"><i></i></div>
+    </div>
   </section>
 
   <!-- ═══════════ METRIC STRIP ═══════════ -->
@@ -165,7 +170,7 @@
             </div>
 
             <div class="scrub__col scrub__col--clean">
-              <div class="colhead"><span class="tag tag--green">02 — pasted</span><span class="colhead__meta">what they read</span></div>
+              <div class="colhead"><span class="tag tag--accent">02 — pasted</span><span class="colhead__meta">what they read</span></div>
               <div class="copied" id="copiedBadge">
                 <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
                 Copied to clipboard
@@ -205,7 +210,6 @@
             </div>
           </div>
           <div class="card__body">
-            <span class="card__kicker">01</span>
             <h3>Clipboard-first, on purpose</h3>
             <p>Text lands in your clipboard, not at a cursor. Paste it into any field, any window, any time — the wrong-focus disaster simply can't happen.</p>
           </div>
@@ -222,7 +226,6 @@
             </div>
           </div>
           <div class="card__body">
-            <span class="card__kicker">02</span>
             <h3>Works everywhere</h3>
             <p>If an app accepts a paste, it accepts your voice. No plugins, no integrations, no supported-app list.</p>
           </div>
@@ -237,7 +240,6 @@
             <span class="key-cap-note">one hotkey to record</span>
           </div>
           <div class="card__body">
-            <span class="card__kicker">03</span>
             <h3>One hotkey. No training.</h3>
             <p>Press to record, press to stop. No command syntax, no voice commands to memorise.</p>
           </div>
@@ -251,7 +253,6 @@
             <span class="privacy-note">key stays on your device</span>
           </div>
           <div class="card__body">
-            <span class="card__kicker">04</span>
             <h3>Your key, your audio</h3>
             <p>You bring the API key, so audio goes straight to your provider. We never see it, never store your recordings, never bill you for tokens.</p>
           </div>
@@ -259,7 +260,6 @@
 
         <article class="card card--full card--dark" data-reveal data-delay="200" data-tilt>
           <div class="card__body">
-            <span class="card__kicker">05</span>
             <h3>Free is not a demo</h3>
             <p>Unlimited recordings every day, 2 minutes each, forever. No card, no countdown. Pro is <b>$29 once</b> when you need 30-minute clips, smart formatting and 1000 saved transcripts across 3 devices.</p>
             <a class="link-arrow" href="#pricing">See what Pro adds <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg></a>
@@ -329,7 +329,7 @@
               <span class="ui-check">
                 <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
               </span>
-              <span class="ui-line ui-line--green"></span>
+              <span class="ui-line ui-line--accent"></span>
               <span class="ui-time">copied</span>
             </div>
           </div>
@@ -379,7 +379,7 @@
         </div>
         <div class="bar bar--hero">
           <div class="bar__head"><span>TalkCopyPaste</span><b>150 <small>wpm</small></b></div>
-          <div class="bar__track"><i class="bar__fill bar__fill--green" data-fill="100"></i></div>
+          <div class="bar__track"><i class="bar__fill bar__fill--accent" data-fill="100"></i></div>
         </div>
         <div class="speed__delta">
           <span class="speed__delta-num">3.75x</span>
@@ -442,7 +442,7 @@
         <article class="plan plan--pro" data-reveal data-delay="100" data-tilt>
           <div class="plan__ribbon">one-time</div>
           <div class="plan__top">
-            <span class="plan__tag plan__tag--green">Pro</span>
+            <span class="plan__tag plan__tag--accent">Pro</span>
             <p class="plan__pitch">For long docs, legal notes and people who write all day.</p>
           </div>
           <div class="plan__price"><span class="plan__cur">$</span><span class="plan__num">29</span><span class="plan__per">/ once</span></div>
@@ -549,7 +549,7 @@
 <footer class="foot">
   <div class="wrap foot__top">
     <div class="foot__brand">
-      <img src="assets/img/tcp-logo.svg" alt="TalkCopyPaste" class="foot__logo" />
+      <span class="foot__wordmark">TALK.COPY.PASTE.</span>
       <p>Voice to clipboard dictation. Talk, stop, paste anywhere. Free forever, no subscription.</p>
       <div class="foot__badges"><span>Windows</span><span>macOS</span><span>100% free</span></div>
     </div>

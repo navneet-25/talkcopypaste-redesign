@@ -93,6 +93,26 @@
     ).join('');
   }
 
+  /* ── hero signal strip: raw voice resolves into clean text ── */
+  const signal = $('#signal');
+  if (signal) {
+    $$('.signal__cleantext span', signal).forEach((w, i) => {
+      w.style.setProperty('--i', i);
+    });
+    if (reduce) {
+      signal.classList.add('is-live');
+    } else {
+      const sio = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          signal.classList.add('is-live');
+          sio.disconnect();
+        });
+      }, { threshold: 0.35 });
+      sio.observe(signal);
+    }
+  }
+
   /* ── count-up numbers ─────────────────── */
   const counters = $$('.count');
   const runCount = (el) => {
