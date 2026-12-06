@@ -231,7 +231,8 @@
         await navigator.clipboard.writeText(text);
         showToast('Install prompt copied');
         const label = copyBtn.querySelector('span');
-        const prev = label.textContent;
+        if (!copyBtn.dataset.rest) copyBtn.dataset.rest = label.textContent;
+        const prev = copyBtn.dataset.rest;
         label.textContent = 'Copied';
         setTimeout(() => { label.textContent = prev; }, 1800);
       } catch {

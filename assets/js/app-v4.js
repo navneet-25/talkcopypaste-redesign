@@ -390,7 +390,6 @@
       window.location.href = link;
       const status = document.getElementById('form-status');
       if (status) { status.hidden = false; }
-
     });
   }
 
