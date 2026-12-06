@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>TalkCopyPaste — Speak it. Paste it. Done.</title>
-<meta name="description" content="Voice dictation that lands clean text in your clipboard. Say it once, paste it into Gmail, Slack, Cursor or your terminal. Free forever, no subscription." />
+<meta name="description" content="Talk. Stop. Paste. Dictation that works everywhere. Speak naturally, we copy to your clipboard. No cursor hacks. No subscription. $29 one-time." />
 <meta name="theme-color" content="#f8fafc" />
 <meta property="og:title" content="TalkCopyPaste — Speak it. Paste it. Done." />
-<meta property="og:description" content="Clean dictation, straight to your clipboard. Works in every app. Free forever." />
+<meta property="og:description" content="Talk. Stop. Paste. Dictation that works everywhere. Speak naturally, we copy to your clipboard. No cursor hacks. No subscription. $29 one-time." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,7 +79,7 @@
         <span class="line"><em>Paste it.</em> Done.</span>
       </h1>
       <p class="hero__lede">
-        Voice dictation that lands <strong>clean text in your clipboard</strong>. Say it once, paste into Gmail, Slack, Cursor or your terminal. No cursor hacks, no subscription.
+        Speak naturally. <strong>We copy to your clipboard</strong> so you can paste anywhere. No cursor hacks. No subscriptions. Ever.
       </p>
       <div class="hero__cta">
         <a class="btn btn--primary btn--lg" href="/download">
@@ -96,11 +96,11 @@
       </p>
     </div>
 
-    <!-- Left-to-right flow: raw voice enters from the left -> passes through the listening notch -> exits refined inside the curved black strip -->
+    <!-- Left-to-right flow: raw voice enters from the left -> passes through the listening notch -> exits smart-formatted (Pro) inside the curved black strip -->
     <div class="ribbon" id="ribbon" aria-hidden="true">
       <div class="ribbon__labels">
-        <span class="ribbon__badge ribbon__badge--raw"><i></i>Raw speech</span>
-        <span class="ribbon__badge ribbon__badge--clean"><i></i>Refined in clipboard</span>
+        <span class="ribbon__badge ribbon__badge--raw"><i></i>Raw transcription · Free</span>
+        <span class="ribbon__badge ribbon__badge--clean"><i></i>Smart formatting · Pro</span>
       </div>
 
       <div class="ribbon__stage">
@@ -151,10 +151,10 @@
             <use href="#cleanPath" fill="none" stroke="#0b0f1e" stroke-width="48" stroke-linecap="round" />
             <text class="ribbon__cleantext" dominant-baseline="central" dy="1">
               <textPath id="cleanTextPath" href="#cleanPath" startOffset="-120">
-                <tspan class="chunk">The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
-                <tspan>The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
-                <tspan>The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
-                <tspan>The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
+                <tspan class="chunk">Okay, so, um, basically the launch is kind of moving to Monday. We’re, like, still waiting on legal to sign off. And, um, timeline by Thursday — sorry, Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
+                <tspan>Okay, so, um, basically the launch is kind of moving to Monday. We’re, like, still waiting on legal to sign off. And, um, timeline by Thursday — sorry, Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
+                <tspan>Okay, so, um, basically the launch is kind of moving to Monday. We’re, like, still waiting on legal to sign off. And, um, timeline by Thursday — sorry, Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
+                <tspan>Okay, so, um, basically the launch is kind of moving to Monday. We’re, like, still waiting on legal to sign off. And, um, timeline by Thursday — sorry, Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
               </textPath>
             </text>
           </g>
@@ -172,7 +172,7 @@
       <!-- crisp stacked transformation for small screens -->
       <div class="ribbon__mobile">
         <div class="mstrip__raw">
-          <span class="mstrip__tag"><i></i>Raw speech</span>
+          <span class="mstrip__tag"><i></i>Raw transcription · Free</span>
           <p>okay so <span class="fill">um</span> basically the launch is <span class="fill">kind of</span> moving to Monday, we're <span class="fill">like</span> still waiting on legal and <span class="fill">um</span> timeline by Thursday <span class="fill">sorry,</span> Friday</p>
         </div>
         <div class="mstrip__gate">
@@ -183,8 +183,8 @@
           </div>
         </div>
         <div class="mstrip__black">
-          <span class="mstrip__tag mstrip__tag--clean"><i></i>Refined in black strip</span>
-          <p>The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday.</p>
+          <span class="mstrip__tag mstrip__tag--clean"><i></i>Smart formatting · Pro</span>
+          <p>Okay, so, um, basically the launch is kind of moving to Monday. We’re, like, still waiting on legal to sign off. And, um, timeline by Thursday — sorry, Friday.</p>
         </div>
       </div>
     </div>
@@ -212,55 +212,37 @@
     </div>
   </section>
 
-  <!-- ═══════════ SCRUB: raw voice -> clean text ═══════════ -->
+  <!-- ═══════════ DEMO: See it in action ═══════════ -->
   <section class="scrub" id="scrub">
     <div class="wrap scrub__wrap">
       <div class="scrub__head">
-        <p class="kicker kicker--plain"><span class="kicker__dot"></span> Automatic cleanup</p>
-        <h2 class="h2">Your voice, <em>minus the mess.</em></h2>
-        <p class="scrub__sub">Fillers out, punctuation in. The ums, restarts, and mid-sentence corrections vanish on scroll before the text ever reaches your clipboard.</p>
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> See it in action</p>
+        <h2 class="h2">TalkCopyPaste Demo</h2>
+        <p class="scrub__sub">Free plan: raw text only. Upgrade to Pro for longer recordings and smart formatting.</p>
       </div>
 
       <div class="scrub__stage">
-        <div class="scrub__bar">
-          <div class="pill--stage" id="stagePill">
-            <div class="pill__bars" id="stageBars"></div>
-            <span class="pill__slash"></span>
-            <span class="pill__state pill__state--live">Transcribing</span>
-            <span class="pill__state pill__state--done">Copied</span>
-          </div>
-          <div class="scrub__track"><i id="scrubBar"></i></div>
-          <p class="scrub__hint" id="scrubHint">Scroll</p>
-        </div>
-
-        <div class="scrub__grid">
+        <div class="scrub__grid" style="grid-template-columns:1fr">
           <div class="scrub__col scrub__col--raw">
-            <div class="colhead"><span class="tag">Raw voice</span><span class="colhead__meta">what you said</span></div>
-            <p class="rawtext" id="rawText"><span class="w">okay</span> <span class="w">so</span> <span class="w w--filler">um</span> <span class="w w--filler">basically</span> <span class="w">I</span> <span class="w">wanted</span> <span class="w">to</span> <span class="w">say</span> <span class="w">that</span> <span class="w w--filler">uh</span> <span class="w">the</span> <span class="w">launch</span> <span class="w">is</span> <span class="w w--filler">kind</span> <span class="w w--filler">of</span> <span class="w">moving</span> <span class="w">to</span> <span class="w">Monday</span> <span class="w">because</span> <span class="w">we're</span> <span class="w">still</span> <span class="w w--filler">like</span> <span class="w">waiting</span> <span class="w">on</span> <span class="w">legal</span> <span class="w">to</span> <span class="w">sign</span> <span class="w">off</span> <span class="w">on</span> <span class="w">the</span> <span class="w">terms</span> <span class="w">page</span> <span class="w">and</span> <span class="w w--filler">um</span> <span class="w w--filler">yeah</span> <span class="w">I'll</span> <span class="w">have</span> <span class="w">a</span> <span class="w">proper</span> <span class="w">timeline</span> <span class="w">by</span> <span class="w">Thursday</span> <span class="w w--filler">sorry,</span> <span class="w">Friday.</span></p>
-            <div class="rawmeta"><span><b>43</b> words captured</span><span>2m 04s</span></div>
-          </div>
-
-          <div class="scrub__col scrub__col--clean">
-            <div class="colhead"><span class="tag tag--accent">Clipboard output</span><span class="colhead__meta">ready to paste</span></div>
-            <div class="copied" id="copiedBadge">
+            <div class="copied in" style="position:static;margin-bottom:14px;width:fit-content">
               <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
               Copied to clipboard
             </div>
-            <p class="cleantext" id="cleanText"><span class="cw">The</span> <span class="cw">launch</span> <span class="cw">is</span> <span class="cw">moving</span> <span class="cw">to</span> <span class="cw">Monday.</span> <span class="cw">We're</span> <span class="cw">still</span> <span class="cw">waiting</span> <span class="cw">on</span> <span class="cw">legal</span> <span class="cw">to</span> <span class="cw">sign</span> <span class="cw">off</span> <span class="cw">on</span> <span class="cw">the</span> <span class="cw">terms</span> <span class="cw">page.</span> <span class="cw">I'll</span> <span class="cw">have</span> <span class="cw">a</span> <span class="cw">proper</span> <span class="cw">timeline</span> <span class="cw">by</span> <span class="cw">Friday.</span></p>
-            <div class="cleanmeta"><span><b>24</b> words</span><span>ready to paste</span></div>
+            <p class="rawtext">okay so um basically the launch is kind of moving to Monday, we're like still waiting on legal to sign off and um timeline by Thursday sorry, Friday</p>
+            <div class="rawmeta"><span>Raw text only</span><span>Ready to paste!</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════ FEATURES ═══════════ -->
+    <!-- ═══════════ FEATURES ═══════════ -->
   <section class="features" id="features">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker kicker--plain"><span class="kicker__dot"></span> Clipboard-first workflow</p>
         <h2 class="h2">Paste anywhere. <em>Zero cursor bugs.</em></h2>
-        <p class="sec-sub">Most dictation tools try to type directly at your cursor and misfire the second a window loses focus. TalkCopyPaste puts clean text in your clipboard every time.</p>
+        <p class="sec-sub">Clipboard-first means any app, any field, any time. No cursor injection failures. No compatibility issues.</p>
       </div>
 
       <div class="bento">
@@ -307,7 +289,7 @@
               <span>Hotkey</span>
               <b class="keycap__wide">⌘⇧Space</b>
             </div>
-            <span class="key-cap-note">Press to talk, press to stop</span>
+            <span class="key-cap-note">Press to talk, press to stop · Cmd+Shift+Space (Mac) / Ctrl+Shift+Space (Windows)</span>
           </div>
           <div class="card__body">
             <h3>One shortcut. No learning curve.</h3>
@@ -350,9 +332,9 @@
   <section class="how" id="how">
     <div class="wrap how__wrap">
       <div class="how__intro">
-        <p class="kicker kicker--plain"><span class="kicker__dot"></span> Three simple steps</p>
-        <h2 class="h2">Setup in a minute. <em>Muscle memory after.</em></h2>
-        <p class="sec-sub">Drop in your API key once and pick your shortcut. Every email, prompt, or Slack reply becomes three times faster.</p>
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> How it works</p>
+        <h2 class="h2">Three steps. <em>No learning curve.</em> Just talk and paste.</h2>
+        <p class="sec-sub">That’s it. No training, no configuration, no hassle.</p>
         <div class="how__note">
           <b>60 seconds</b>
           <span>typical setup on Windows or macOS</span>
@@ -364,7 +346,7 @@
           <span class="step__num">01</span>
           <div class="step__body">
             <h3>Press the hotkey</h3>
-            <p>Tap your shortcut to start recording. A compact indicator opens and listens immediately.</p>
+            <p>Hit your keyboard shortcut to start recording.</p>
           </div>
           <div class="step__ui">
             <div class="ui-bar">
@@ -378,8 +360,8 @@
         <li class="step">
           <span class="step__num">02</span>
           <div class="step__body">
-            <h3>Talk like a human</h3>
-            <p>Ramble, pause, or correct yourself mid-thought. Cleanup removes filler noise without flattening your tone.</p>
+            <h3>Talk naturally</h3>
+            <p>Speak at your normal pace. No special commands.</p>
           </div>
           <div class="step__ui">
             <div class="ui-bar ui-bar--wave">
@@ -392,7 +374,7 @@
           <span class="step__num">03</span>
           <div class="step__body">
             <h3>Paste anywhere</h3>
-            <p>Formatted text lands in your clipboard. Hit paste in Gmail, Cursor, Terminal, or wherever you are working.</p>
+            <p>Text is in your clipboard. Paste into any app.</p>
           </div>
           <div class="step__ui">
             <div class="ui-bar">
@@ -486,8 +468,8 @@
     <div class="wrap">
       <div class="sec-head sec-head--center">
         <p class="kicker kicker--plain"><span class="kicker__dot"></span> Simple pricing</p>
-        <h2 class="h2">Free or Pro. <em>No subscriptions.</em></h2>
-        <p class="sec-sub">Free covers daily messages and prompts forever. Upgrade once if you dictate long docs and want smart formatting.</p>
+        <h2 class="h2">Free or Pro. <em>Your choice.</em></h2>
+        <p class="sec-sub">TalkCopyPaste is free for most people. Upgrade only if you need longer recordings or smart formatting.</p>
       </div>
 
       <div class="plans">
@@ -501,7 +483,7 @@
             <li>Unlimited recordings per day</li>
             <li>Up to 2 minutes per recording</li>
             <li>Last 2 recordings saved</li>
-            <li>Raw transcription</li>
+            <li>Raw text only</li>
             <li>Windows &amp; macOS</li>
             <li>Bring your own API key</li>
           </ul>
