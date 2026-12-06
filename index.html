@@ -12,9 +12,8 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/styles.css" />
-<noscript><style>.signal__cleantext span{opacity:1 !important}</style></noscript>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/app-v3.css" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,6 +22,24 @@
 <header class="nav" id="nav">
   <div class="nav__inner">
     <a class="brand" href="#top" aria-label="TalkCopyPaste home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="navMarkGrad" gradientUnits="userSpaceOnUse" x1="14" y1="18" x2="50" y2="46">
+              <stop offset="0%" stop-color="#818cf8" />
+              <stop offset="50%" stop-color="#c084fc" />
+              <stop offset="100%" stop-color="#f97316" />
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#navMarkGrad)" stroke-width="5.2" stroke-linecap="round">
+            <path d="M16 29v6" />
+            <path d="M24 22v20" />
+            <path d="M32 16v32" />
+            <path d="M40 23v18" />
+            <path d="M48 27v10" />
+          </g>
+        </svg>
+      </span>
       <span class="brand__word">TALK.COPY.PASTE.</span>
     </a>
     <nav class="nav__links" aria-label="Primary">
@@ -53,131 +70,184 @@
 <main id="main">
   <!-- ═══════════ HERO ═══════════ -->
   <section class="hero" id="top">
-    <div class="hero__ring" aria-hidden="true">
-      <svg viewBox="0 0 700 700">
-        <defs>
-          <path id="ringPath" d="M350,350 m-268,0 a268,268 0 1,1 536,0 a268,268 0 1,1 -536,0" />
-        </defs>
-        <text>
-          <textPath href="#ringPath" startOffset="0">speak at 150 wpm · paste anywhere · no subscription · free forever · your key, your data · </textPath>
-        </text>
-      </svg>
-    </div>
-
     <div class="hero__glow" aria-hidden="true"></div>
 
     <div class="wrap hero__copy">
-      <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span> voice &rarr; clipboard</p>
+      <p class="kicker"><span class="kicker__dot"></span> Voice to clipboard · Free forever</p>
       <h1 class="hero__title">
-        <span class="line"><span class="line__in">Speak it.</span></span>
-        <span class="line"><span class="line__in"><em>Paste it.</em> Done.</span></span>
+        <span class="line">Speak it.</span>
+        <span class="line"><em>Paste it.</em> Done.</span>
       </h1>
-      <p class="hero__lede" data-reveal data-delay="120">
-        Voice dictation that lands <strong>clean text in your clipboard</strong>. Say it once, paste it into
-        Gmail, Slack, Cursor or your terminal. No cursor hacks. No subscription.
+      <p class="hero__lede">
+        Voice dictation that lands <strong>clean text in your clipboard</strong>. Say it once, paste into Gmail, Slack, Cursor or your terminal. No cursor hacks, no subscription.
       </p>
-      <div class="hero__cta" data-reveal data-delay="200">
+      <div class="hero__cta">
         <a class="btn btn--primary btn--lg" href="https://www.talkcopypaste.com/download">
           <svg viewBox="0 0 24 24" aria-hidden="true" class="i"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" /></svg>
           Download for free
         </a>
-        <a class="btn btn--ghost btn--lg" href="#how">
-          See it work
+        <a class="btn btn--purple btn--lg" href="#scrub">
+          See how it works
           <svg viewBox="0 0 24 24" aria-hidden="true" class="i"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg>
         </a>
       </div>
-      <p class="hero__meta" data-reveal data-delay="280">
-        Windows &amp; macOS <span class="dot"></span> $0 forever <span class="dot"></span> bring your own key
+      <p class="hero__meta">
+        <span>Windows &amp; macOS</span><span class="dot"></span><span>$0 forever</span><span class="dot"></span><span>Bring your own key</span>
       </p>
     </div>
 
-    <!-- signal strip: raw voice runs left → right, through the listening notch, out as clean text -->
-    <div class="signal" id="signal" aria-hidden="true">
-      <div class="signal__band">
-        <div class="signal__raw">
-          <span class="signal__tag"><i></i>raw voice</span>
-          <p class="signal__rawtext">okay so <span class="fill">um</span> basically the launch is <span class="fill">kind of</span> moving to Monday, we're <span class="fill">like</span> still waiting on legal to sign off the terms page and <span class="fill">um</span> I'll have a timeline by Thursday <span class="fill">sorry,</span> Friday</p>
-        </div>
+    <!-- Left-to-right flow: raw voice enters from the left -> passes through the listening notch -> exits refined inside the curved black strip -->
+    <div class="ribbon" id="ribbon" aria-hidden="true">
+      <div class="ribbon__labels">
+        <span class="ribbon__badge ribbon__badge--raw"><i></i>Raw speech</span>
+        <span class="ribbon__badge ribbon__badge--clean"><i></i>Refined in clipboard</span>
+      </div>
 
-        <div class="signal__notch">
+      <div class="ribbon__stage">
+        <svg class="ribbon__svg" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <path id="rawPath" d="M -60 118 C 200 76, 460 138, 720 106" />
+            <path id="cleanPath" d="M 720 106 C 980 74, 1220 132, 1500 90" />
+
+            <linearGradient id="rawFade" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fff" stop-opacity="0" />
+              <stop offset="12%" stop-color="#fff" stop-opacity="1" />
+              <stop offset="48.5%" stop-color="#fff" stop-opacity="1" />
+              <stop offset="50%" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+            <mask id="rawMask">
+              <rect x="-80" y="0" width="840" height="200" fill="url(#rawFade)" />
+            </mask>
+
+            <linearGradient id="stripRim" x1="50%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6366f1" stop-opacity="0.9" />
+              <stop offset="45%" stop-color="#a855f7" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#f97316" stop-opacity="0.75" />
+            </linearGradient>
+
+            <clipPath id="cleanClip">
+              <rect x="720" y="0" width="800" height="200" />
+            </clipPath>
+          </defs>
+
+          <!-- subtle raw incoming guide line -->
+          <use href="#rawPath" fill="none" stroke="rgba(79,70,229,.18)" stroke-width="1.5" stroke-dasharray="5 7" mask="url(#rawMask)" />
+
+          <!-- raw left-side text moving left -> right into the notch -->
+          <g mask="url(#rawMask)">
+            <text class="ribbon__rawtext" dominant-baseline="central" dy="1">
+              <textPath id="rawTextPath" href="#rawPath" startOffset="-320">
+                <tspan class="chunk">okay so <tspan class="fill-mark">um</tspan> basically the launch is <tspan class="fill-mark">kind of</tspan> moving to Monday, we're <tspan class="fill-mark">like</tspan> still waiting on legal to sign off and <tspan class="fill-mark">um</tspan> timeline by Thursday <tspan class="fill-mark">sorry,</tspan> Friday ·&#160;&#160;</tspan>
+                <tspan>okay so <tspan class="fill-mark">um</tspan> basically the launch is <tspan class="fill-mark">kind of</tspan> moving to Monday, we're <tspan class="fill-mark">like</tspan> still waiting on legal to sign off and <tspan class="fill-mark">um</tspan> timeline by Thursday <tspan class="fill-mark">sorry,</tspan> Friday ·&#160;&#160;</tspan>
+                <tspan>okay so <tspan class="fill-mark">um</tspan> basically the launch is <tspan class="fill-mark">kind of</tspan> moving to Monday, we're <tspan class="fill-mark">like</tspan> still waiting on legal to sign off and <tspan class="fill-mark">um</tspan> timeline by Thursday <tspan class="fill-mark">sorry,</tspan> Friday ·&#160;&#160;</tspan>
+                <tspan>okay so <tspan class="fill-mark">um</tspan> basically the launch is <tspan class="fill-mark">kind of</tspan> moving to Monday, we're <tspan class="fill-mark">like</tspan> still waiting on legal to sign off and <tspan class="fill-mark">um</tspan> timeline by Thursday <tspan class="fill-mark">sorry,</tspan> Friday ·&#160;&#160;</tspan>
+              </textPath>
+            </text>
+          </g>
+
+          <!-- black curved ribbon emerging rightwards out of the listening notch -->
+          <g clip-path="url(#cleanClip)">
+            <use href="#cleanPath" fill="none" stroke="url(#stripRim)" stroke-width="52" stroke-linecap="round" />
+            <use href="#cleanPath" fill="none" stroke="#0b0f1e" stroke-width="48" stroke-linecap="round" />
+            <text class="ribbon__cleantext" dominant-baseline="central" dy="1">
+              <textPath id="cleanTextPath" href="#cleanPath" startOffset="-120">
+                <tspan class="chunk">The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
+                <tspan>The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
+                <tspan>The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
+                <tspan>The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday. <tspan class="sep">✦</tspan>&#160;&#160;</tspan>
+              </textPath>
+            </text>
+          </g>
+        </svg>
+
+        <div class="ribbon__notch">
           <div class="hero__pill" id="heroPill">
             <div class="pill__bars" id="pillBars"></div>
             <span class="pill__slash"></span>
-            <span class="pill__label">listening</span>
+            <span class="pill__label">Listening</span>
           </div>
         </div>
+      </div>
 
-        <div class="signal__clean">
-          <span class="signal__tag signal__tag--out"><i></i>clean text</span>
-          <p class="signal__cleantext">
-            <span>The</span> <span>launch</span> <span>is</span> <span>moving</span> <span>to</span> <span>Monday.</span> <span>We're</span> <span>still</span> <span>waiting</span> <span>on</span> <span>legal</span> <span>to</span> <span>sign</span> <span>off</span> <span>the</span> <span>terms</span> <span>page.</span> <span>I'll</span> <span>have</span> <span>a</span> <span>timeline</span> <span>by</span> <span>Friday.</span>
-          </p>
+      <!-- crisp stacked transformation for small screens -->
+      <div class="ribbon__mobile">
+        <div class="mstrip__raw">
+          <span class="mstrip__tag"><i></i>Raw speech</span>
+          <p>okay so <span class="fill">um</span> basically the launch is <span class="fill">kind of</span> moving to Monday, we're <span class="fill">like</span> still waiting on legal and <span class="fill">um</span> timeline by Thursday <span class="fill">sorry,</span> Friday</p>
+        </div>
+        <div class="mstrip__gate">
+          <div class="hero__pill hero__pill--mob">
+            <div class="pill__bars" id="mobBars"></div>
+            <span class="pill__slash"></span>
+            <span class="pill__label">Listening</span>
+          </div>
+        </div>
+        <div class="mstrip__black">
+          <span class="mstrip__tag mstrip__tag--clean"><i></i>Refined in black strip</span>
+          <p>The launch is moving to Monday. We're still waiting on legal to sign off. I'll have a timeline by Friday.</p>
         </div>
       </div>
-      <div class="signal__flow"><i></i></div>
     </div>
   </section>
 
   <!-- ═══════════ METRIC STRIP ═══════════ -->
   <section class="strip" aria-label="Key numbers">
     <div class="wrap strip__inner">
-      <div class="strip__item" data-reveal>
+      <div class="strip__item">
         <span class="strip__num"><b class="count" data-to="3" data-suffix="x">3x</b></span>
         <span class="strip__lab">faster than typing</span>
       </div>
-      <div class="strip__item" data-reveal data-delay="80">
+      <div class="strip__item">
         <span class="strip__num"><b class="count" data-to="150">150</b><small>wpm</small></span>
-        <span class="strip__lab">you speak, easily</span>
+        <span class="strip__lab">spoken pace</span>
       </div>
-      <div class="strip__item" data-reveal data-delay="160">
+      <div class="strip__item">
         <span class="strip__num"><b class="count" data-to="100" data-prefix="+">+100</b><small>hrs</small></span>
-        <span class="strip__lab">saved per year</span>
+        <span class="strip__lab">saved every year</span>
       </div>
-      <div class="strip__item" data-reveal data-delay="240">
+      <div class="strip__item">
         <span class="strip__num"><b>$0</b></span>
-        <span class="strip__lab">forever, not a trial</span>
+        <span class="strip__lab">free forever, no trial</span>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════ SCRUB: raw voice → clean text ═══════════ -->
+  <!-- ═══════════ SCRUB: raw voice -> clean text ═══════════ -->
   <section class="scrub" id="scrub">
-    <div class="scrub__inner">
-      <div class="wrap scrub__wrap">
-        <div class="scrub__head">
-          <p class="eyebrow"><span class="eyebrow__dot"></span> the cleanup</p>
-          <h2 class="h2">Your voice,<br /><em>minus the mess.</em></h2>
-          <p class="scrub__sub">Filler out. Punctuation in. The ums, the false starts, the mid-sentence corrections — gone before it ever reaches your clipboard.</p>
+    <div class="wrap scrub__wrap">
+      <div class="scrub__head">
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> Automatic cleanup</p>
+        <h2 class="h2">Your voice, <em>minus the mess.</em></h2>
+        <p class="scrub__sub">Fillers out, punctuation in. The ums, restarts, and mid-sentence corrections vanish on scroll before the text ever reaches your clipboard.</p>
+      </div>
+
+      <div class="scrub__stage">
+        <div class="scrub__bar">
+          <div class="pill--stage" id="stagePill">
+            <div class="pill__bars" id="stageBars"></div>
+            <span class="pill__slash"></span>
+            <span class="pill__state pill__state--live">Transcribing</span>
+            <span class="pill__state pill__state--done">Copied</span>
+          </div>
+          <div class="scrub__track"><i id="scrubBar"></i></div>
+          <p class="scrub__hint" id="scrubHint">Scroll</p>
         </div>
 
-        <div class="scrub__stage">
-          <div class="scrub__bar">
-            <div class="pill pill--stage" id="stagePill">
-              <div class="pill__bars" id="stageBars"></div>
-              <span class="pill__slash"></span>
-              <span class="pill__state pill__state--live">transcribing</span>
-              <span class="pill__state pill__state--done">copied</span>
-            </div>
-            <div class="scrub__track"><i id="scrubBar"></i></div>
-            <p class="scrub__hint" id="scrubHint">scroll</p>
+        <div class="scrub__grid">
+          <div class="scrub__col scrub__col--raw">
+            <div class="colhead"><span class="tag">Raw voice</span><span class="colhead__meta">what you said</span></div>
+            <p class="rawtext" id="rawText"><span class="w">okay</span> <span class="w">so</span> <span class="w w--filler">um</span> <span class="w w--filler">basically</span> <span class="w">I</span> <span class="w">wanted</span> <span class="w">to</span> <span class="w">say</span> <span class="w">that</span> <span class="w w--filler">uh</span> <span class="w">the</span> <span class="w">launch</span> <span class="w">is</span> <span class="w w--filler">kind</span> <span class="w w--filler">of</span> <span class="w">moving</span> <span class="w">to</span> <span class="w">Monday</span> <span class="w">because</span> <span class="w">we're</span> <span class="w">still</span> <span class="w w--filler">like</span> <span class="w">waiting</span> <span class="w">on</span> <span class="w">legal</span> <span class="w">to</span> <span class="w">sign</span> <span class="w">off</span> <span class="w">on</span> <span class="w">the</span> <span class="w">terms</span> <span class="w">page</span> <span class="w">and</span> <span class="w w--filler">um</span> <span class="w w--filler">yeah</span> <span class="w">I'll</span> <span class="w">have</span> <span class="w">a</span> <span class="w">proper</span> <span class="w">timeline</span> <span class="w">by</span> <span class="w">Thursday</span> <span class="w w--filler">sorry,</span> <span class="w">Friday.</span></p>
+            <div class="rawmeta"><span><b>43</b> words captured</span><span>2m 04s</span></div>
           </div>
 
-          <div class="scrub__grid">
-            <div class="scrub__col scrub__col--raw">
-              <div class="colhead"><span class="tag">01 — raw</span><span class="colhead__meta">what you said</span></div>
-              <p class="rawtext" id="rawText"><span class="w">okay</span> <span class="w">so</span> <span class="w w--filler">um</span> <span class="w w--filler">basically</span> <span class="w">I</span> <span class="w">wanted</span> <span class="w">to</span> <span class="w">say</span> <span class="w">that</span> <span class="w w--filler">uh</span> <span class="w">the</span> <span class="w">launch</span> <span class="w">is</span> <span class="w w--filler">kind</span> <span class="w w--filler">of</span> <span class="w">moving</span> <span class="w">to</span> <span class="w">Monday</span> <span class="w">because</span> <span class="w">we're</span> <span class="w">still</span> <span class="w w--filler">like</span> <span class="w">waiting</span> <span class="w">on</span> <span class="w">legal</span> <span class="w">to</span> <span class="w">sign</span> <span class="w">off</span> <span class="w">on</span> <span class="w">the</span> <span class="w">terms</span> <span class="w">page</span> <span class="w">and</span> <span class="w w--filler">um</span> <span class="w w--filler">yeah</span> <span class="w">I'll</span> <span class="w">have</span> <span class="w">a</span> <span class="w">proper</span> <span class="w">timeline</span> <span class="w">by</span> <span class="w">Thursday</span> <span class="w w--filler">sorry,</span> <span class="w">Friday.</span></p>
-              <div class="rawmeta"><span><b>43</b> words captured</span><span>2m 04s</span></div>
+          <div class="scrub__col scrub__col--clean">
+            <div class="colhead"><span class="tag tag--accent">Clipboard output</span><span class="colhead__meta">ready to paste</span></div>
+            <div class="copied" id="copiedBadge">
+              <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
+              Copied to clipboard
             </div>
-
-            <div class="scrub__col scrub__col--clean">
-              <div class="colhead"><span class="tag tag--accent">02 — pasted</span><span class="colhead__meta">what they read</span></div>
-              <div class="copied" id="copiedBadge">
-                <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
-                Copied to clipboard
-              </div>
-              <p class="cleantext" id="cleanText"><span class="cw">The</span> <span class="cw">launch</span> <span class="cw">is</span> <span class="cw">moving</span> <span class="cw">to</span> <span class="cw">Monday.</span> <span class="cw">We're</span> <span class="cw">still</span> <span class="cw">waiting</span> <span class="cw">on</span> <span class="cw">legal</span> <span class="cw">to</span> <span class="cw">sign</span> <span class="cw">off</span> <span class="cw">on</span> <span class="cw">the</span> <span class="cw">terms</span> <span class="cw">page.</span> <span class="cw">I'll</span> <span class="cw">have</span> <span class="cw">a</span> <span class="cw">proper</span> <span class="cw">timeline</span> <span class="cw">by</span> <span class="cw">Friday.</span></p>
-              <div class="cleanmeta"><span><b>24</b> words</span><span>ready to send</span></div>
-            </div>
+            <p class="cleantext" id="cleanText"><span class="cw">The</span> <span class="cw">launch</span> <span class="cw">is</span> <span class="cw">moving</span> <span class="cw">to</span> <span class="cw">Monday.</span> <span class="cw">We're</span> <span class="cw">still</span> <span class="cw">waiting</span> <span class="cw">on</span> <span class="cw">legal</span> <span class="cw">to</span> <span class="cw">sign</span> <span class="cw">off</span> <span class="cw">on</span> <span class="cw">the</span> <span class="cw">terms</span> <span class="cw">page.</span> <span class="cw">I'll</span> <span class="cw">have</span> <span class="cw">a</span> <span class="cw">proper</span> <span class="cw">timeline</span> <span class="cw">by</span> <span class="cw">Friday.</span></p>
+            <div class="cleanmeta"><span><b>24</b> words</span><span>ready to paste</span></div>
           </div>
         </div>
       </div>
@@ -188,13 +258,13 @@
   <section class="features" id="features">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span> why clipboard-first</p>
-        <h2 class="h2" data-reveal data-delay="60">Paste anywhere.<br /><em>Every single time.</em></h2>
-        <p class="sec-sub" data-reveal data-delay="120">Most dictation apps type at your cursor. One wrong window and your email lands in the wrong place. We just put the text where you already know how to send it.</p>
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> Clipboard-first workflow</p>
+        <h2 class="h2">Paste anywhere. <em>Zero cursor bugs.</em></h2>
+        <p class="sec-sub">Most dictation tools try to type directly at your cursor and misfire the second a window loses focus. TalkCopyPaste puts clean text in your clipboard every time.</p>
       </div>
 
       <div class="bento">
-        <article class="card card--wide" data-reveal data-tilt>
+        <article class="card card--wide">
           <div class="card__visual card__visual--clip">
             <div class="mini-clip">
               <div class="mini-clip__top"><i></i><i></i><i></i></div>
@@ -205,17 +275,17 @@
                 <span class="mini-line mini-line--short" style="--w:38%"></span>
               </div>
               <div class="mini-clip__badge">
-                <svg viewBox="0 0 24 24" class="i"><path d="m4 12 5 5L20 6" /></svg>
+                <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
               </div>
             </div>
           </div>
           <div class="card__body">
-            <h3>Clipboard-first, on purpose</h3>
-            <p>Text lands in your clipboard, not at a cursor. Paste it into any field, any window, any time — the wrong-focus disaster simply can't happen.</p>
+            <h3>Clipboard-first by design</h3>
+            <p>Your words land safely in the system clipboard. Paste into any input, any window, on your timing.</p>
           </div>
         </article>
 
-        <article class="card" data-reveal data-delay="80" data-tilt>
+        <article class="card">
           <div class="card__visual card__visual--apps">
             <div class="app-orbit">
               <span class="app-chip">Gmail</span>
@@ -226,43 +296,43 @@
             </div>
           </div>
           <div class="card__body">
-            <h3>Works everywhere</h3>
-            <p>If an app accepts a paste, it accepts your voice. No plugins, no integrations, no supported-app list.</p>
+            <h3>Works in every app</h3>
+            <p>If an app accepts Ctrl+V or Cmd+V, it works. No browser plugins or app integrations needed.</p>
           </div>
         </article>
 
-        <article class="card card--half" data-reveal data-delay="120" data-tilt>
+        <article class="card card--half">
           <div class="card__visual card__visual--key">
             <div class="keycap">
-              <span>Ctrl</span>
+              <span>Hotkey</span>
               <b>V</b>
             </div>
-            <span class="key-cap-note">one hotkey to record</span>
+            <span class="key-cap-note">Press to talk, press to stop</span>
           </div>
           <div class="card__body">
-            <h3>One hotkey. No training.</h3>
-            <p>Press to record, press to stop. No command syntax, no voice commands to memorise.</p>
+            <h3>One shortcut. No learning curve.</h3>
+            <p>No voice commands to memorize. Speak at your normal pace and paste when you are ready.</p>
           </div>
         </article>
 
-        <article class="card card--half" data-reveal data-delay="160" data-tilt>
+        <article class="card card--half">
           <div class="card__visual card__visual--privacy">
             <div class="shield">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z" /><path d="m9 12 2 2 4-4" /></svg>
             </div>
-            <span class="privacy-note">key stays on your device</span>
+            <span class="privacy-note">Your key stays on your device</span>
           </div>
           <div class="card__body">
-            <h3>Your key, your audio</h3>
-            <p>You bring the API key, so audio goes straight to your provider. We never see it, never store your recordings, never bill you for tokens.</p>
+            <h3>Bring your own API key</h3>
+            <p>Audio goes directly from your computer to Groq, OpenAI, or Whisper. We never store your voice or charge per token.</p>
           </div>
         </article>
 
-        <article class="card card--full card--dark" data-reveal data-delay="200" data-tilt>
+        <article class="card card--full card--dark">
           <div class="card__body">
-            <h3>Free is not a demo</h3>
-            <p>Unlimited recordings every day, 2 minutes each, forever. No card, no countdown. Pro is <b>$29 once</b> when you need 30-minute clips, smart formatting and 1000 saved transcripts across 3 devices.</p>
-            <a class="link-arrow" href="#pricing">See what Pro adds <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg></a>
+            <h3>Free forever for daily dictation</h3>
+            <p>Unlimited recordings per day up to 2 minutes each with zero subscription. Upgrade to Pro for a <b>one-time $29</b> when you want 30-minute recordings, smart formatting, and 1000 saved transcripts across 3 devices.</p>
+            <a class="link-arrow" href="#pricing">Compare Free and Pro <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" /></svg></a>
           </div>
           <div class="card__visual card__visual--price">
             <div class="price-badge">
@@ -280,21 +350,21 @@
   <section class="how" id="how">
     <div class="wrap how__wrap">
       <div class="how__intro">
-        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span> how it works</p>
-        <h2 class="h2" data-reveal data-delay="60">Three steps.<br /><em>Then never again.</em></h2>
-        <p class="sec-sub" data-reveal data-delay="120">Setup takes about a minute. After that the shortcut is muscle memory and the clipboard does the rest.</p>
-        <div class="how__note" data-reveal data-delay="180">
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> Three simple steps</p>
+        <h2 class="h2">Setup in a minute. <em>Muscle memory after.</em></h2>
+        <p class="sec-sub">Drop in your API key once and pick your shortcut. Every email, prompt, or Slack reply becomes three times faster.</p>
+        <div class="how__note">
           <b>60 seconds</b>
-          <span>typical setup on a fresh machine</span>
+          <span>typical setup on Windows or macOS</span>
         </div>
       </div>
 
       <ol class="steps">
-        <li class="step" data-reveal>
+        <li class="step">
           <span class="step__num">01</span>
           <div class="step__body">
             <h3>Press the hotkey</h3>
-            <p>One shortcut starts recording. A small pill shows up, a waveform moves, and you talk like you're on a call.</p>
+            <p>Tap your shortcut to start recording. A compact indicator opens and listens immediately.</p>
           </div>
           <div class="step__ui">
             <div class="ui-bar">
@@ -305,11 +375,11 @@
           </div>
         </li>
 
-        <li class="step" data-reveal data-delay="80">
+        <li class="step">
           <span class="step__num">02</span>
           <div class="step__body">
             <h3>Talk like a human</h3>
-            <p>Ramble, restart, correct yourself halfway through. The cleanup removes the noise, not the meaning.</p>
+            <p>Ramble, pause, or correct yourself mid-thought. Cleanup removes filler noise without flattening your tone.</p>
           </div>
           <div class="step__ui">
             <div class="ui-bar ui-bar--wave">
@@ -318,19 +388,19 @@
           </div>
         </li>
 
-        <li class="step" data-reveal data-delay="160">
+        <li class="step">
           <span class="step__num">03</span>
           <div class="step__body">
             <h3>Paste anywhere</h3>
-            <p>Clean, punctuated text sits in your clipboard. Ctrl+V into the app you were already staring at.</p>
+            <p>Formatted text lands in your clipboard. Hit paste in Gmail, Cursor, Terminal, or wherever you are working.</p>
           </div>
           <div class="step__ui">
-            <div class="ui-bar ui-bar--done">
+            <div class="ui-bar">
               <span class="ui-check">
                 <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
               </span>
               <span class="ui-line ui-line--accent"></span>
-              <span class="ui-time">copied</span>
+              <span class="ui-time">Copied</span>
             </div>
           </div>
         </li>
@@ -341,8 +411,8 @@
   <!-- ═══════════ EVERYWHERE MARQUEE ═══════════ -->
   <section class="everywhere" aria-label="Apps people use it in">
     <div class="everywhere__head wrap">
-      <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__dot eyebrow__dot--light"></span> in the wild</p>
-      <h2 class="h2 h2--light" data-reveal data-delay="60">The clipboard goes<br /><em>everywhere you do.</em></h2>
+      <p class="kicker kicker--dark"><span class="kicker__dot"></span> Works across your stack</p>
+      <h2 class="h2 h2--light">Your clipboard goes <em>everywhere you write.</em></h2>
     </div>
     <div class="marquee" id="marquee">
       <div class="marquee__row" data-speed="38">
@@ -362,28 +432,28 @@
   <section class="speed">
     <div class="wrap speed__wrap">
       <div class="speed__copy">
-        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span> the maths</p>
-        <h2 class="h2" data-reveal data-delay="60">A 500-word email<br /><em>in 4 minutes.</em></h2>
-        <p class="sec-sub" data-reveal data-delay="120">The average person types around 40 words a minute and speaks around 150. That gap is roughly an hour back, every single day you write for a living.</p>
-        <p class="speed__fine" data-reveal data-delay="180">Based on the widely cited average typing speed; your mileage depends on how fast you talk and how much you edit.</p>
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> Time saved</p>
+        <h2 class="h2">A 500-word email <em>in 4 minutes.</em></h2>
+        <p class="sec-sub">Most people type around 40 words per minute and speak around 150. That saves over 100 hours a year if you write messages, docs, or AI prompts daily.</p>
+        <p class="speed__fine">Based on typical typing vs. conversational speaking pace.</p>
       </div>
 
-      <div class="speed__chart" data-reveal data-delay="120">
+      <div class="speed__chart">
         <div class="bar">
-          <div class="bar__head"><span>Keyboard</span><b>40 <small>wpm</small></b></div>
-          <div class="bar__track"><i class="bar__fill bar__fill--grey" data-fill="27"></i></div>
+          <div class="bar__head"><span>Average keyboard</span><b>40 <small>wpm</small></b></div>
+          <div class="bar__track"><i class="bar__fill bar__fill--grey" style="width:27%"></i></div>
         </div>
         <div class="bar">
-          <div class="bar__head"><span>Typing, on a good day</span><b>65 <small>wpm</small></b></div>
-          <div class="bar__track"><i class="bar__fill bar__fill--grey" data-fill="43"></i></div>
+          <div class="bar__head"><span>Fast typing</span><b>65 <small>wpm</small></b></div>
+          <div class="bar__track"><i class="bar__fill bar__fill--grey" style="width:43%"></i></div>
         </div>
         <div class="bar bar--hero">
           <div class="bar__head"><span>TalkCopyPaste</span><b>150 <small>wpm</small></b></div>
-          <div class="bar__track"><i class="bar__fill bar__fill--accent" data-fill="100"></i></div>
+          <div class="bar__track"><i class="bar__fill bar__fill--accent" style="width:100%"></i></div>
         </div>
         <div class="speed__delta">
           <span class="speed__delta-num">3.75x</span>
-          <span>the words per minute, same ten fingers resting</span>
+          <span>faster output without hurting your wrists</span>
         </div>
       </div>
     </div>
@@ -393,20 +463,20 @@
   <section class="agents">
     <div class="wrap agents__wrap">
       <div class="agents__head">
-        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span> for ai agents</p>
-        <h2 class="h2 h2--sm" data-reveal data-delay="60">Let your coding agent<br /><em>install it for you.</em></h2>
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> For AI coding agents</p>
+        <h2 class="h2 h2--sm">Let your agent install it for you.</h2>
       </div>
-      <div class="agents__code" data-reveal data-delay="120">
+      <div class="agents__code">
         <div class="agents__bar">
           <span class="agents__dots"><i></i><i></i><i></i></span>
-          <span class="agents__file">install.md</span>
+          <span class="agents__file">install_for_agents.md</span>
           <button class="copy-btn" id="copyBtn" aria-label="Copy install prompt">
             <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg>
-            <span>copy</span>
+            <span>Copy</span>
           </button>
         </div>
         <pre><code id="installText">Install TalkCopyPaste on my computer at https://talkcopypaste.com/install_for_agents.md</code></pre>
-        <p class="agents__note">Works with Claude Code, Cursor, OpenCode and anything else that reads a URL.</p>
+        <p class="agents__note">Works with Claude Code, Cursor, OpenCode, and any tool that reads a URL.</p>
       </div>
     </div>
   </section>
@@ -415,16 +485,16 @@
   <section class="pricing" id="pricing">
     <div class="wrap">
       <div class="sec-head sec-head--center">
-        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span> pricing</p>
-        <h2 class="h2" data-reveal data-delay="60">Free or Pro.<br /><em>No middle tier.</em></h2>
-        <p class="sec-sub" data-reveal data-delay="120">Most people never need to pay. If you dictate long documents, the one-time upgrade is the whole ask.</p>
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> Simple pricing</p>
+        <h2 class="h2">Free or Pro. <em>No subscriptions.</em></h2>
+        <p class="sec-sub">Free covers daily messages and prompts forever. Upgrade once if you dictate long docs and want smart formatting.</p>
       </div>
 
       <div class="plans">
-        <article class="plan" data-reveal data-tilt>
+        <article class="plan">
           <div class="plan__top">
             <span class="plan__tag">Free</span>
-            <p class="plan__pitch">For messages, notes and quick replies.</p>
+            <p class="plan__pitch">For messages, quick notes, and AI prompts.</p>
           </div>
           <div class="plan__price"><span class="plan__cur">$</span><span class="plan__num">0</span><span class="plan__per">/ forever</span></div>
           <ul class="plan__list">
@@ -436,14 +506,14 @@
             <li>Bring your own API key</li>
           </ul>
           <a class="btn btn--outline btn--block" href="https://www.talkcopypaste.com/download">Download free</a>
-          <p class="plan__foot">No card. No trial timer.</p>
+          <p class="plan__foot">No card required</p>
         </article>
 
-        <article class="plan plan--pro" data-reveal data-delay="100" data-tilt>
-          <div class="plan__ribbon">one-time</div>
+        <article class="plan plan--pro">
+          <div class="plan__ribbon">One-time</div>
           <div class="plan__top">
             <span class="plan__tag plan__tag--accent">Pro</span>
-            <p class="plan__pitch">For long docs, legal notes and people who write all day.</p>
+            <p class="plan__pitch">For long docs, legal notes, and heavy daily writing.</p>
           </div>
           <div class="plan__price"><span class="plan__cur">$</span><span class="plan__num">29</span><span class="plan__per">/ once</span></div>
           <ul class="plan__list">
@@ -455,10 +525,10 @@
             <li>No subscription, ever</li>
           </ul>
           <a class="btn btn--primary btn--block" href="https://www.talkcopypaste.com/download">Get Pro</a>
-          <p class="plan__foot">Pay once. Keep it forever.</p>
+          <p class="plan__foot">Pay once, keep forever</p>
         </article>
       </div>
-      <p class="pricing__fine" data-reveal>Prices in USD. Pro covers 3 devices — Mac, Windows, or a mix. API costs are billed by your provider, not us.</p>
+      <p class="pricing__fine">Prices in USD. Pro covers 3 devices across Mac or Windows. API usage is billed directly by your provider.</p>
     </div>
   </section>
 
@@ -466,19 +536,19 @@
   <section class="quotes">
     <div class="wrap">
       <div class="sec-head sec-head--center">
-        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span> people who stopped typing</p>
-        <h2 class="h2" data-reveal data-delay="60">Loved by people<br /><em>who hate keyboards.</em></h2>
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> Loved by users</p>
+        <h2 class="h2">Built for people who hate typing.</h2>
       </div>
       <div class="quote-grid">
-        <figure class="quote" data-reveal data-tilt>
+        <figure class="quote">
           <blockquote>“I replaced typing completely. This thing just works. No setup headaches, no weird cursor bugs. Just talk and paste.”</blockquote>
           <figcaption><span class="avatar">A</span><span><b>Alex M.</b><small>Software Developer</small></span></figcaption>
         </figure>
-        <figure class="quote" data-reveal data-delay="90" data-tilt>
+        <figure class="quote">
           <blockquote>“The clipboard approach is genius. I've tried every dictation app out there, and this is the first one that works in every single app.”</blockquote>
           <figcaption><span class="avatar">S</span><span><b>Sarah K.</b><small>Content Writer</small></span></figcaption>
         </figure>
-        <figure class="quote" data-reveal data-delay="180" data-tilt>
+        <figure class="quote">
           <blockquote>“Finally, dictation that works everywhere. Worth every penny of the $29. My wrists thank me every day.”</blockquote>
           <figcaption><span class="avatar">M</span><span><b>Mike T.</b><small>Product Manager</small></span></figcaption>
         </figure>
@@ -490,38 +560,34 @@
   <section class="faq" id="faq">
     <div class="wrap faq__wrap">
       <div class="faq__head">
-        <p class="eyebrow" data-reveal><span class="eyebrow__dot"></span> faq</p>
-        <h2 class="h2" data-reveal data-delay="60">Straight<br /><em>answers.</em></h2>
-        <p class="faq__more" data-reveal data-delay="120">Something else? <a href="https://www.talkcopypaste.com/contact">Talk to us</a>.</p>
+        <p class="kicker kicker--plain"><span class="kicker__dot"></span> Questions</p>
+        <h2 class="h2">Straight answers.</h2>
+        <p class="faq__more">Need help? <a href="https://www.talkcopypaste.com/contact">Contact us</a>.</p>
       </div>
-      <div class="faq__list" data-reveal data-delay="80">
+      <div class="faq__list">
         <details class="qa" open>
           <summary>Which apps does it work in?</summary>
-          <div class="qa__body"><p>Anything that accepts a paste — Gmail, Slack, Notion, Discord, Cursor, VS Code, your terminal, AI chat windows. There's no integration to install per app because the text goes to the clipboard, not to a cursor.</p></div>
+          <div class="qa__body"><p>Anything that accepts a paste: Gmail, Slack, Notion, Discord, Cursor, VS Code, your terminal, and AI chats. Because the text goes to your clipboard instead of simulating typing at a cursor, no app-specific integration is needed.</p></div>
         </details>
         <details class="qa">
           <summary>Do I need my own API key?</summary>
-          <div class="qa__body"><p>Yes. TalkCopyPaste is bring-your-own-key (BYOK): you plug in a key from a provider like Groq, OpenAI or Whisper, and audio goes from your machine to that provider. We never see or store your recordings. Any usage beyond the provider's free tier is billed by them, not us.</p></div>
+          <div class="qa__body"><p>Yes. TalkCopyPaste is bring-your-own-key: you plug in a key from Groq, OpenAI, or Whisper, and audio goes directly from your computer to that provider. We never see or store your recordings.</p></div>
         </details>
         <details class="qa">
           <summary>How is this different from built-in dictation?</summary>
-          <div class="qa__body"><p>Built-in dictation types at your cursor, so the text lands wherever focus happens to be. It also transcribes literally, ums included. We copy to the clipboard instead, which means pasting is always deliberate, and the cleanup strips fillers and adds punctuation before you paste.</p></div>
+          <div class="qa__body"><p>Built-in dictation types wherever your cursor happens to be and leaves in every hesitation. TalkCopyPaste cleans fillers and punctuation before placing the result in your clipboard so pasting is always intentional.</p></div>
         </details>
         <details class="qa">
           <summary>Is the free plan actually free?</summary>
-          <div class="qa__body"><p>Yes — unlimited recordings per day, up to 2 minutes each, forever, with no card and no trial countdown. Free keeps your last 2 recordings and gives you raw transcription. Pro is a one-time $29 for 30-minute recordings, smart formatting, 1000 saved transcripts and 3 devices.</p></div>
+          <div class="qa__body"><p>Yes: unlimited recordings every day up to 2 minutes each, with no card and no countdown. Pro is an optional one-time $29 upgrade for 30-minute recordings, smart formatting, and 3 devices.</p></div>
         </details>
         <details class="qa">
-          <summary>Which languages can I dictate in?</summary>
-          <div class="qa__body"><p>It depends on the model behind your key. Whisper-based providers cover most major languages, and you can switch by changing the language in your provider or the app. Accuracy is best when you pick the language you're actually speaking rather than relying on auto-detect.</p></div>
+          <summary>Which languages are supported?</summary>
+          <div class="qa__body"><p>Whatever language your connected Whisper provider supports, covering most major spoken languages.</p></div>
         </details>
         <details class="qa">
           <summary>Does it run on Windows and Mac?</summary>
-          <div class="qa__body"><p>Both. The app is available for Windows and macOS, and a Pro licence covers 3 devices, so a laptop and a desktop can share one purchase.</p></div>
-        </details>
-        <details class="qa">
-          <summary>Will it work with my accent or a noisy room?</summary>
-          <div class="qa__body"><p>Usually, yes — that's mostly down to the model you connect. A mic closer to your mouth helps more than anything else. Bluetooth earbuds are the one setup we'd avoid, since they compress audio and sometimes clip the start of a sentence.</p></div>
+          <div class="qa__body"><p>Yes, both Windows and macOS are supported, and a single Pro licence covers up to 3 machines.</p></div>
         </details>
       </div>
     </div>
@@ -531,17 +597,17 @@
   <section class="final">
     <div class="wrap final__wrap">
       <div class="final__ring" aria-hidden="true"></div>
-      <p class="eyebrow eyebrow--light" data-reveal><span class="eyebrow__dot eyebrow__dot--light"></span> one download</p>
-      <h2 class="final__title" data-reveal data-delay="60">Stop typing.<br /><em>Start talking.</em></h2>
-      <p class="final__sub" data-reveal data-delay="120">Free forever. Two minutes to set up. Your keyboard can take the rest of the day off.</p>
-      <div class="final__cta" data-reveal data-delay="180">
+      <p class="kicker kicker--dark"><span class="kicker__dot"></span> Ready in 60 seconds</p>
+      <h2 class="final__title">Stop typing.<br /><em>Start talking.</em></h2>
+      <p class="final__sub">Free forever. No subscription. Give your keyboard a break.</p>
+      <div class="final__cta">
         <a class="btn btn--primary btn--lg" href="https://www.talkcopypaste.com/download">
           <svg viewBox="0 0 24 24" aria-hidden="true" class="i"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" /></svg>
           Download free
         </a>
         <a class="btn btn--ghost-light btn--lg" href="https://www.talkcopypaste.com/pricing">Compare plans</a>
       </div>
-      <p class="final__meta" data-reveal data-delay="240">Windows &amp; macOS <span class="dot"></span> no subscription <span class="dot"></span> privacy-first</p>
+      <p class="final__meta">Windows &amp; macOS · No subscription · Privacy-first</p>
     </div>
   </section>
 </main>
@@ -597,6 +663,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
 
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/app-v3.js" defer></script>
 </body>
 </html>

@@ -1,11 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="15" fill="#0f172a"/>
-  <g fill="none" stroke="#f97316" stroke-width="4.2" stroke-linecap="round">
-    <path d="M17 32v0"/>
-    <path d="M23 26v12"/>
-    <path d="M30 20v24"/>
-    <path d="M37 27v10"/>
-    <path d="M44 22v20"/>
-    <path d="M51 29v6"/>
+  <defs>
+    <linearGradient id="tcpFav" gradientUnits="userSpaceOnUse" x1="14" y1="18" x2="50" y2="46">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0b0f1e"/>
+  <g fill="none" stroke="url(#tcpFav)" stroke-width="4.6" stroke-linecap="round">
+    <path d="M16 29v6"/>
+    <path d="M24 22v20"/>
+    <path d="M32 16v32"/>
+    <path d="M40 23v18"/>
+    <path d="M48 27v10"/>
   </g>
 </svg>
