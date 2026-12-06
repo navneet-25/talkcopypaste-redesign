@@ -9,6 +9,41 @@
 <link rel="stylesheet" href="/assets/css/app-v4.css"/>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="/" aria-label="TalkCopyPaste home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="navMarkGrad" gradientUnits="userSpaceOnUse" x1="14" y1="18" x2="50" y2="46">
+              <stop offset="0%" stop-color="#818cf8"/>
+              <stop offset="50%" stop-color="#c084fc"/>
+              <stop offset="100%" stop-color="#f97316"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#navMarkGrad)" stroke-width="5.2" stroke-linecap="round">
+            <path d="M16 29v6"/><path d="M24 22v20"/><path d="M32 16v32"/><path d="M40 23v18"/><path d="M48 27v10"/>
+          </g>
+        </svg>
+      </span>
+      <span class="brand__word">TALK.COPY.PASTE.</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/how-it-works">How it works</a><a href="/features/clipboard-workflow">Features</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--sm btn--primary" href="/download"><svg viewBox="0 0 24 24" aria-hidden="true" class="i"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg> Download free</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav__sheet" id="sheet">
+    <a href="/how-it-works">How it works</a><a href="/features/clipboard-workflow">Features</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a>
+    <a href="/download">Download free</a>
+  </div>
+</header>
 <main id="main">
 <section class="phero phero--center" style="min-height:72vh;display:grid;place-items:center">
   <div class="wrap"><div class="phero__inner">
@@ -22,5 +57,57 @@
   </div></div>
 </section>
 </main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <span class="foot__wordmark">TALK.COPY.PASTE.</span>
+      <p>Voice to clipboard dictation. Talk, stop, paste anywhere. Free forever, no subscription.</p>
+      <div class="foot__badges"><span>Windows</span><span>macOS</span><span>100% free</span></div>
+    </div>
+    <nav class="foot__cols" aria-label="Footer">
+      <div class="foot__col">
+        <h4>Product</h4>
+        <a href="/download">Download</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/how-to-setup">Setup guide</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/faq">FAQ</a>
+      </div>
+      <div class="foot__col">
+        <h4>Support</h4>
+        <a href="/features/clipboard-workflow">Clipboard workflow</a>
+        <a href="/features/byok-privacy">BYOK privacy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+      <div class="foot__col">
+        <h4>Guides</h4>
+        <a href="/guides/voice-dictation-guide-2026">Voice dictation guide</a>
+        <a href="/compare/wispr-flow">Compare with Wispr Flow</a>
+        <a href="/calculator">Time calculator</a>
+        <a href="/guides">All guides</a>
+        <a href="/compare">All comparisons</a>
+      </div>
+      <div class="foot__col">
+        <h4>Use cases</h4>
+        <a href="/for/developers">For developers</a>
+        <a href="/for">All use cases</a>
+        <a href="/problems">All problems</a>
+        <a href="/problems/typing-is-slow">Typing is slow</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap foot__bottom">
+    <p>© <span id="year">2026</span> TalkCopyPaste. All rights reserved.</p>
+    <p class="foot__fine">TalkCopyPaste uses third-party APIs (Groq, OpenAI, Whisper) for transcription. Users are responsible for any API costs beyond providers' free-tier limits. Not affiliated with, endorsed by, or sponsored by these services.</p>
+  </div>
+  <div class="foot__word" aria-hidden="true">talk · copy · paste</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+<script src="/assets/js/app-v4.js" defer></script>
+<script src="/assets/js/app-v4.js" defer></script>
 </body>
 </html>

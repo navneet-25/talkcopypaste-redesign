@@ -871,6 +871,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   background-size:9px;background-repeat:no-repeat;background-position:center;
 }
 .plan--pro .plan__list li::before{background-color:var(--orange)}
+.plan__list li.plan__no::before{background-color:transparent;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 18 18 6M6 6l12 12'/%3E%3C/svg%3E");background-size:12px}
 .plan__foot{margin-top:12px;text-align:center;font-size:.78rem;font-weight:500;color:var(--ink-mute)}
 .pricing__fine{text-align:center;margin-top:24px;font-size:.82rem;color:var(--ink-mute)}
 @media(max-width:700px){.plans{grid-template-columns:1fr}.plan{padding:24px}}
@@ -1142,6 +1143,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 .tile__link::after{content:"→";transition:transform .25s var(--ease)}
 .tile:hover .tile__link::after{transform:translateX(3px)}
+a.tile{text-decoration:none;color:inherit}
 
 /* generic link cards (related pages) */
 .relcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}

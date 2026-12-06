@@ -231,7 +231,8 @@
         await navigator.clipboard.writeText(text);
         showToast('Install prompt copied');
         const label = copyBtn.querySelector('span');
-        const prev = label.textContent;
+        if (!copyBtn.dataset.rest) copyBtn.dataset.rest = label.textContent;
+        const prev = copyBtn.dataset.rest;
         label.textContent = 'Copied';
         setTimeout(() => { label.textContent = prev; }, 1800);
       } catch {
@@ -284,7 +285,8 @@
   $$('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.getAttribute('data-copy') || '';
-      const label = btn.textContent.trim();
+      if (!btn.dataset.rest) btn.dataset.rest = btn.textContent.trim();
+      const label = btn.dataset.rest;
       const done = () => {
         btn.textContent = 'Copied';
         setTimeout(() => { btn.textContent = label; }, 1600);
@@ -388,8 +390,7 @@
       window.location.href = link;
       const status = document.getElementById('form-status');
       if (status) { status.hidden = false; }
-      const sent = document.getElementById('sent');
-      if (sent) { sent.hidden = false; sent.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
     });
   }
 
