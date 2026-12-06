@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Voice Dictation for Developers</title>
+<meta name="description" content="Use voice to write code, documentation, AI prompts, and commit messages. Save hours every week without touching a keyboard."/>
+<meta name="theme-color" content="#f8fafc"/>
+<meta property="og:title" content="Voice Dictation for Developers"/>
+<meta property="og:description" content="Use voice to write code, documentation, AI prompts, and commit messages. Save hours every week without touching a keyboard."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/app-v4.css"/>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"><i></i></div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="/" aria-label="TalkCopyPaste home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="navMarkGrad" gradientUnits="userSpaceOnUse" x1="14" y1="18" x2="50" y2="46">
+              <stop offset="0%" stop-color="#818cf8"/>
+              <stop offset="50%" stop-color="#c084fc"/>
+              <stop offset="100%" stop-color="#f97316"/>
+            </linearGradient>
+          </defs>
+          <g fill="none" stroke="url(#navMarkGrad)" stroke-width="5.2" stroke-linecap="round">
+            <path d="M16 29v6"/><path d="M24 22v20"/><path d="M32 16v32"/><path d="M40 23v18"/><path d="M48 27v10"/>
+          </g>
+        </svg>
+      </span>
+      <span class="brand__word">TALK.COPY.PASTE.</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/how-it-works">How it works</a><a href="/features/clipboard-workflow">Features</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--sm btn--primary" href="/download"><svg viewBox="0 0 24 24" aria-hidden="true" class="i"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg> Download free</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="nav__sheet" id="sheet">
+    <a href="/how-it-works">How it works</a><a href="/features/clipboard-workflow">Features</a><a href="/pricing">Pricing</a><a href="/faq">FAQ</a>
+    <a href="/download">Download free</a>
+  </div>
+</header>
+<main id="main">
+<section class="phero phero--center">
+  <div class="wrap">
+    <div class="phero__inner">
+      <nav class="phero__crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/for">Use cases</a><span>/</span><span aria-current="page">Developers</span></nav>
+      
+      <h1 class="phero__title">Voice Dictation for Developers</h1>
+      <p class="phero__lede">Speak your code into existence</p><p class="phero__lede">Use voice dictation to write code faster. This page covers the workflows, use cases, and tips for developers.</p><div class="phero__ctas"><a class="btn btn--primary btn--lg" href="/download">Download Free</a><a class="btn btn--purple btn--lg" href="/how-it-works">See How It Works</a></div>
+      <div class="callout"><div class="callout__body"><b class="callout__tag">TL;DR</b> Developers use voice dictation to write code comments, documentation, commit messages, and AI prompts. It is 3-4x faster than typing and reduces RSI risk. The clipboard approach works in every app, including your IDE, terminal, and code review tools.</div></div>
+      
+    </div>
+  </div>
+</section>
+
+<section class="psec">
+  <div class="wrap">
+    <div class="psec__head"><h2 class="h2">Where typing breaks your flow</h2></div>
+    <div class="psec__body"><div class="prose reveal"><p>Common frustrations for this persona</p></div><div class="cards"><article class="tile reveal"><h3 class="tile__title">Writing documentation takes forever</h3><div class="tile__body"><p>You know the code but typing docs feels like a second job.</p></div></article><article class="tile reveal"><h3 class="tile__title">AI prompts need detail</h3><div class="tile__body"><p>Cursor, Claude, and ChatGPT need context-rich prompts. Speaking them is faster than typing.</p></div></article><article class="tile reveal"><h3 class="tile__title">Commit messages are an afterthought</h3><div class="tile__body"><p>Quick commits get quick, useless messages. Voice makes descriptive commits easy.</p></div></article><article class="tile reveal"><h3 class="tile__title">Code review responses</h3><div class="tile__body"><p>Explaining bugs and feedback in PRs. Voice handles it without the friction.</p></div></article></div></div>
+  </div>
+</section>
+
+<section class="psec psec--tint">
+  <div class="wrap">
+    <div class="psec__head"><h2 class="h2">How voice + clipboard fits your workflow</h2></div>
+    <div class="psec__body"><div class="prose reveal"><ol><li>Press your hotkey to start recording</li><li>Speak your code, comments, or documentation naturally</li><li>Text appears in your clipboard—paste into any app</li></ol></div></div>
+  </div>
+</section>
+
+<section class="psec">
+  <div class="wrap">
+    <div class="psec__head"><h2 class="h2">Real use cases</h2></div>
+    <div class="psec__body"><div class="prose reveal"><p>Concrete examples with timing</p></div><div class="cards cards--4"><article class="tile reveal"><h3 class="tile__title">Code comments</h3><div class="tile__body"><p>30 seconds vs 2 minutes typing</p><p>Explain what a complex function does without breaking flow</p></div></article><article class="tile reveal"><h3 class="tile__title">Documentation</h3><div class="tile__body"><p>3-4x faster than typing</p><p>Write README sections, API docs, and inline comments</p></div></article><article class="tile reveal"><h3 class="tile__title">AI prompts</h3><div class="tile__body"><p>Speak 150 WPM vs type 40 WPM</p><p>Rich, detailed prompts for Cursor, Claude, or ChatGPT</p></div></article><article class="tile reveal"><h3 class="tile__title">Commit messages</h3><div class="tile__body"><p>Seconds instead of minutes</p><p>Descriptive, helpful commit messages that help your future self</p></div></article></div></div>
+  </div>
+</section>
+
+<section class="psec psec--tint">
+  <div class="wrap">
+    <div class="psec__head"><h2 class="h2">What you get at each tier</h2></div>
+    <div class="psec__body"><div class="cmpwrap reveal"><div class="cmpwrap__scroll"><table class="cmp"><thead><tr><th>What you need</th><th>Free tier</th><th>Pro tier</th></tr></thead><tbody><tr><td>Recording length</td><td>2 minutes</td><td>30 minutes</td></tr><tr><td>Smart formatting</td><td>Basic</td><td>Code-aware formatting</td></tr><tr><td>API keys</td><td>Bring your own (Groq free tier works)</td><td>Bring your own</td></tr><tr><td>Platforms</td><td>Windows + macOS</td><td>Windows + macOS</td></tr></tbody></table></div></div></div>
+  </div>
+</section>
+
+<section class="psec">
+  <div class="wrap">
+    <div class="psec__head"><h2 class="h2">Your code, your keys, your privacy</h2></div>
+    <div class="psec__body"><div class="prose reveal"><p>TalkCopyPaste uses a BYOK (Bring Your Own Key) model. Your audio goes directly to your chosen provider—OpenAI or Groq—and never touches our servers.</p></div><div class="cards"><article class="tile reveal"><h3 class="tile__title">1. You provide your API key</h3><div class="tile__body"><p>We recommend Groq (free tier available) or OpenAI</p></div></article><article class="tile reveal"><h3 class="tile__title">2. Audio goes directly to your provider</h3><div class="tile__body"><p>We never see or store your recordings</p></div></article><article class="tile reveal"><h3 class="tile__title">3. Text returns to your clipboard</h3><div class="tile__body"><p>Nothing is saved on our servers</p></div></article></div><div class="prose reveal"><p><strong>What you need:</strong> A Groq API key (free) or OpenAI API key. ~30 seconds to paste it into settings.</p></div></div>
+  </div>
+</section>
+
+<section class="psec psec--tint">
+  <div class="wrap">
+    <div class="psec__head"><h2 class="h2">Frequently Asked Questions</h2></div>
+    <div class="psec__body"><div class="prose reveal"><p>Common questions about voice dictation for Voice Dictation for Developers</p></div><div class="qalist"><details class="qa" open><summary>Does dictation understand programming syntax</summary><div class="qa__body"><div><p>Whisper handles programming terminology reasonably well. For best results, speak clearly and use natural pauses. The clipboard approach means you can easily edit before pasting.</p></div></div></details><details class="qa"><summary>Can I use this in my IDE</summary><div class="qa__body"><div><p>Yes. The clipboard approach works in VS Code, IntelliJ, Vim, and any other editor. No extensions or special setup required.</p></div></div></details><details class="qa"><summary>What about sensitive code</summary><div class="qa__body"><div><p>Your audio never touches our servers. We recommend using Groqs free tier for maximum privacy—no data retention, no training on your input.</p></div></div></details><details class="qa"><summary>Does this work for non-English identifiers</summary><div class="qa__body"><div><p>Whisper supports 99-plus languages. It will transcribe what you say, including variable names, as accurately as possible.</p></div></div></details></div></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap band__inner">
+    <h2 class="band__title">Ready to speak your words faster?</h2>
+    <p class="band__sub">Join thousands of voice dictation for developers who save 30+ minutes daily with voice dictation.</p>
+    <div class="band__ctas"><a class="btn btn--primary btn--lg" href="/download">Download Free</a><a class="btn btn--ghost-light btn--lg" href="/calculator">Calculate Your Time Saved</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap foot__top">
+    <div class="foot__brand">
+      <span class="foot__wordmark">TALK.COPY.PASTE.</span>
+      <p>Voice to clipboard dictation. Talk, stop, paste anywhere. Free forever, no subscription.</p>
+      <div class="foot__badges"><span>Windows</span><span>macOS</span><span>100% free</span></div>
+    </div>
+    <nav class="foot__cols" aria-label="Footer">
+      <div class="foot__col">
+        <h4>Product</h4>
+        <a href="/download">Download</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/how-to-setup">Setup guide</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/faq">FAQ</a>
+      </div>
+      <div class="foot__col">
+        <h4>Support</h4>
+        <a href="/features/clipboard-workflow">Clipboard workflow</a>
+        <a href="/features/byok-privacy">BYOK privacy</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+      <div class="foot__col">
+        <h4>Guides</h4>
+        <a href="/guides/voice-dictation-guide-2026">Voice dictation guide</a>
+        <a href="/compare/wispr-flow">Compare with Wispr Flow</a>
+        <a href="/calculator">Time calculator</a>
+        <a href="/guides">All guides</a>
+        <a href="/compare">All comparisons</a>
+      </div>
+      <div class="foot__col">
+        <h4>Use cases</h4>
+        <a href="/for/developers">For developers</a>
+        <a href="/for">All use cases</a>
+        <a href="/problems">All problems</a>
+        <a href="/problems/typing-is-slow">Typing is slow</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="wrap foot__bottom">
+    <p>© <span id="year">2026</span> TalkCopyPaste. All rights reserved.</p>
+    <p class="foot__fine">TalkCopyPaste uses third-party APIs (Groq, OpenAI, Whisper) for transcription. Users are responsible for any API costs beyond providers' free-tier limits. Not affiliated with, endorsed by, or sponsored by these services.</p>
+  </div>
+  <div class="foot__word" aria-hidden="true">talk · copy · paste</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+<script src="/assets/js/app-v4.js" defer></script>
+</body>
+</html>
