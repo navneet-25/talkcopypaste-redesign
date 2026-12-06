@@ -2,6 +2,9 @@
 
 Static rebuild of [talkcopypaste.com](https://www.talkcopypaste.com) with a new visual direction: cream paper, ink, and the product green.
 
+- Live: https://talkcopypaste-redesign.vercel.app
+- Repo: https://github.com/navneet-25/talkcopypaste-redesign
+
 Design references the *feel* of modern voice-AI sites (large editorial serif, scroll-driven transcript cleanup, waveform pill, ink ribbon) but the layout, copy and components are original for TalkCopyPaste.
 
 ## Stack
