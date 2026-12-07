@@ -222,14 +222,32 @@
       </div>
 
       <div class="scrub__stage">
-        <div class="scrub__grid" style="grid-template-columns:1fr">
+        <div class="scrub__bar">
+          <div class="pill--stage" id="stagePill">
+            <div class="pill__bars" id="stageBars"></div>
+            <span class="pill__slash"></span>
+            <span class="pill__state pill__state--live">Transcribing</span>
+            <span class="pill__state pill__state--done">Copied</span>
+          </div>
+          <div class="scrub__track"><i id="scrubBar"></i></div>
+          <p class="scrub__hint" id="scrubHint">Scroll</p>
+        </div>
+
+        <div class="scrub__grid">
           <div class="scrub__col scrub__col--raw">
-            <div class="copied in" style="position:static;margin-bottom:14px;width:fit-content">
+            <div class="colhead"><span class="tag">Raw voice</span><span class="colhead__meta">what you said</span></div>
+            <p class="rawtext" id="rawText"><span class="w">okay</span> <span class="w">so</span> <span class="w">um</span> <span class="w">basically</span> <span class="w">the</span> <span class="w">launch</span> <span class="w">is</span> <span class="w">kind</span> <span class="w">of</span> <span class="w">moving</span> <span class="w">to</span> <span class="w">Monday,</span> <span class="w">we're</span> <span class="w">like</span> <span class="w">still</span> <span class="w">waiting</span> <span class="w">on</span> <span class="w">legal</span> <span class="w">to</span> <span class="w">sign</span> <span class="w">off</span> <span class="w">and</span> <span class="w">um</span> <span class="w">timeline</span> <span class="w">by</span> <span class="w">Thursday</span> <span class="w">sorry,</span> <span class="w">Friday</span></p>
+            <div class="rawmeta"><span>Raw transcription</span><span>Free plan</span></div>
+          </div>
+
+          <div class="scrub__col scrub__col--clean">
+            <div class="colhead"><span class="tag tag--accent">Clipboard output</span><span class="colhead__meta">ready to paste</span></div>
+            <div class="copied" id="copiedBadge">
               <svg viewBox="0 0 24 24" class="i" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>
               Copied to clipboard
             </div>
-            <p class="rawtext">okay so um basically the launch is kind of moving to Monday, we're like still waiting on legal to sign off and um timeline by Thursday sorry, Friday</p>
-            <div class="rawmeta"><span>Raw text only</span><span>Ready to paste!</span></div>
+            <p class="cleantext" id="cleanText"><span class="cw">Okay,</span> <span class="cw">so,</span> <span class="cw">um,</span> <span class="cw">basically,</span> <span class="cw">the</span> <span class="cw">launch</span> <span class="cw">is</span> <span class="cw">kind</span> <span class="cw">of</span> <span class="cw">moving</span> <span class="cw">to</span> <span class="cw">Monday.</span> <span class="cw">We're,</span> <span class="cw">like,</span> <span class="cw">still</span> <span class="cw">waiting</span> <span class="cw">on</span> <span class="cw">legal</span> <span class="cw">to</span> <span class="cw">sign</span> <span class="cw">off,</span> <span class="cw">and,</span> <span class="cw">um,</span> <span class="cw">timeline</span> <span class="cw">by</span> <span class="cw">Thursday</span> <span class="cw">—</span> <span class="cw">sorry,</span> <span class="cw">Friday.</span></p>
+            <div class="cleanmeta"><span>Same words, punctuated</span><span>Smart formatting · Pro</span></div>
           </div>
         </div>
       </div>
